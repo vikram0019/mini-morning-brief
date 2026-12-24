@@ -4,8 +4,10 @@ A small full-stack app: pick fictional stocks for a watchlist and read a factual
 
 | | |
 |---|---|
-| Live application | **Not deployed yet** (see [Deployment](#deployment)) |
-| Live API | **Not deployed yet** |
+| Live application | <https://mini-morning-brief-flax.vercel.app> |
+| Live API | <https://mini-morning-brief-api.onrender.com> ([health](https://mini-morning-brief-api.onrender.com/health)) |
+
+The API runs on a free plan that sleeps when idle, so the first request can take about a minute.
 
 ## Features
 
@@ -221,7 +223,9 @@ Last local run: 36/36, 23/23 and 9/9 passed. In addition, a one-off independent 
 
 ## Deployment
 
-Not done yet; it needs accounts and sign-ins owned by the author. The order matters.
+Deployed on 24 December 2026: PostgreSQL on Neon and the API on Render (both Singapore), the frontend on Vercel. Pushes to `main` redeploy automatically. After deploying, the live API matched an independent recalculation on all 61 trading dates, and add, remove, duplicate, unknown-symbol and bad-date requests returned the expected responses.
+
+To deploy it again from scratch (the order matters):
 
 1. **Database (Neon):** create a free project and copy the connection string (with `sslmode=require`).
 2. **Load it** from your machine:
@@ -235,7 +239,7 @@ Not done yet; it needs accounts and sign-ins owned by the author. The order matt
 4. **Frontend (Vercel):** import the repository, set **Root Directory** to `apps/web`, add `NEXT_PUBLIC_API_URL` = the Render URL, deploy.
 5. Put the exact Vercel origin into Render's `CORS_ORIGINS` and redeploy the API.
 6. **Verify:** `/health`, `/instruments`, add and remove a stock, read the brief, check on a phone and in a private window.
-7. Add both URLs to the top of this file.
+7. Update the URLs at the top of this file.
 
 ## Design decisions
 
