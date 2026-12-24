@@ -174,6 +174,7 @@ All use the stock's **own trading sessions** up to the brief date (default: the 
 
 | Method and path | Result | Errors |
 |---|---|---|
+| `GET /` | API name and list of endpoints | |
 | `GET /health` | `{ status, database }` | 503 database unreachable |
 | `GET /instruments` | `{ instruments: [{ symbol, name, sector }] }` | |
 | `GET /watchlist` | `{ items: [{ symbol, name, sector, addedAt }] }` | |
@@ -205,7 +206,7 @@ A stock in the brief:
 
 ```bash
 npm test            # 36 unit tests: engine, flags, ordering, sentences (no database)
-npm run test:e2e    # 23 API tests against TEST_DATABASE_URL
+npm run test:e2e    # 24 API tests against TEST_DATABASE_URL
 python -m unittest discover -s scripts   # 9 import tests
 ```
 
@@ -219,7 +220,7 @@ npm run db:generate -w api
 
 The API tests apply migrations themselves. The idempotency tests expect them applied already, so run the API tests first; without `TEST_DATABASE_URL` in the environment they are skipped.
 
-Last local run: 36/36, 23/23 and 9/9 passed. In addition, a one-off independent Python recalculation from the CSV matched the API on all 61 trading dates (488 cards, 0 differences).
+Last local run: 36/36, 24/24 and 9/9 passed. In addition, a one-off independent Python recalculation from the CSV matched the API on all 61 trading dates (488 cards, 0 differences).
 
 ## Deployment
 

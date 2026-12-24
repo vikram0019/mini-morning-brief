@@ -66,6 +66,11 @@ describe('API', () => {
     await prisma.watchlistEntry.deleteMany();
   });
 
+  it('GET / describes the API', async () => {
+    const { body } = await http().get('/').expect(200);
+    expect(body.endpoints).toContain('/brief');
+  });
+
   it('GET /health reports the database', async () => {
     await http().get('/health').expect(200, { status: 'ok', database: 'up' });
   });
