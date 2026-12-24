@@ -1,0 +1,18 @@
+# Render Blueprint for the API. The database is hosted on Neon.
+services:
+  - type: web
+    name: mini-morning-brief-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci --workspace api --include=dev && npm run build --workspace api
+    startCommand: npx prisma migrate deploy --schema prisma/schema.prisma && node apps/api/dist/main.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.15.0
+      - key: DATABASE_URL
+        sync: false # Neon connection string, entered in the Render dashboard
+      - key: CORS_ORIGINS
+        sync: false # the Vercel site URL, e.g. https://your-app.vercel.app

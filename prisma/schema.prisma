@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Instrument {
+  id        Int      @id @default(autoincrement())
+  symbol    String   @unique @db.VarChar(32)
+  name      String   @db.VarChar(200)
+  sector    String   @db.VarChar(100)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  prices    StockPrice[]
+  watchlist WatchlistEntry?
+
+  @@map("instruments")
+}
+
+model StockPrice {
+  id           Int      @id @default(autoincrement())
+  instrumentId Int      @map("instrument_id")
+  date         DateTime @db.Date
+  open         Decimal  @db.Decimal(12, 2)
+  high         Decimal  @db.Decimal(12, 2)
+  low          Decimal  @db.Decimal(12, 2)
+  close        Decimal  @db.Decimal(12, 2)
+  volume       BigInt
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  instrument Instrument @relation(fields: [instrumentId], references: [id], onDelete: Restrict)
+
+  // The unique constraint is also the (instrument_id, date) index used by the brief query.
+  @@unique([instrumentId, date])
+  // Supports "latest date" and "list trading dates".
+  @@index([date])
+  @@map("stock_prices")
+}
+
+model WatchlistEntry {
+  id           Int      @id @default(autoincrement())
+  instrumentId Int      @unique @map("instrument_id")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  instrument Instrument @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+
+  @@map("watchlist")
+}
