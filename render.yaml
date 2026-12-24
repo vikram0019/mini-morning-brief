@@ -4,6 +4,7 @@ services:
     name: mini-morning-brief-api
     runtime: node
     plan: free
+    region: singapore # same region as the database
     buildCommand: npm ci --workspace api --include=dev && npm run build --workspace api
     startCommand: npx prisma migrate deploy --schema prisma/schema.prisma && node apps/api/dist/main.js
     healthCheckPath: /health
