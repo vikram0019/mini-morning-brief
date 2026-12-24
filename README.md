@@ -224,7 +224,7 @@ Last local run: 36/36, 24/24 and 9/9 passed. In addition, a one-off independent 
 
 ## Deployment
 
-Deployed on 24 December 2026: PostgreSQL on Neon and the API on Render (both Singapore), the frontend on Vercel. Pushes to `main` redeploy automatically. After deploying, the live API matched an independent recalculation on all 61 trading dates, and add, remove, duplicate, unknown-symbol and bad-date requests returned the expected responses.
+Deployed on 24 December 2026: PostgreSQL on Neon and the API on Render (both Singapore), the frontend on Vercel. Pushes to `main` redeploy the frontend automatically; the API is redeployed from Render with **Manual Deploy → Deploy latest commit**. After deploying, the live API matched an independent recalculation on all 61 trading dates, and add, remove, duplicate, unknown-symbol and bad-date requests returned the expected responses.
 
 To deploy it again from scratch (the order matters):
 
